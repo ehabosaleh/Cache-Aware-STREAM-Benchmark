@@ -32,7 +32,6 @@ jobs:
         run: |
           cmake --build build-ci --config ${{ matrix.build_type }}
 
-      # Optional: sanity-run (kept non-fatal because benchmark CLIs vary)
       - name: STREAM Benchmark
         run: |
           if [ -x ./bin/stream ]; then

@@ -1,4 +1,38 @@
 ===============================================
+ABOUT THIS VARIANT
+===============================================
+
+This is a modified version of STREAM 5.10, not the
+official release. Label any published results as "based
+on a variant of the STREAM benchmark code", as the
+license requires (see LICENSE.txt).
+
+Differences from stream.c 5.10:
+* Arrays are allocated at run time instead of statically.
+* By default each array is 8 times the total last-level
+  cache, limited so that all three arrays together use at
+  most half of physical memory.
+* The cache size is the sum of all last-level caches. It
+  is read from sysfs, then cpuid (x86), then
+  /proc/cpuinfo. If all of them fail, 32 MiB is assumed.
+
+Build and run (needs CMake and OpenMP):
+   cmake -S . -B build
+   cmake --build build
+   ./bin/stream
+
+Options:
+   --array-size=N   elements per array, no detection
+   --llc-scale=N    array size as a multiple of the cache
+
+To optimize for the build machine's CPU (the binary may
+not run on other CPUs):
+   cmake -S . -B build -DSTREAM_NATIVE=ON
+
+Compile-time settings such as NTIMES still work:
+   cmake -S . -B build -DCMAKE_C_FLAGS="-DNTIMES=20"
+
+===============================================
 
 STREAM is the de facto industry standard benchmark
 for measuring sustained memory bandwidth.

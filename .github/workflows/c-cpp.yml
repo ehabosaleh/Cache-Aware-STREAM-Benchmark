@@ -33,7 +33,7 @@ jobs:
           cmake --build build-ci --config ${{ matrix.build_type }}
 
       - name: STREAM Benchmark
+        shell: bash
         run: |
-          if [ -x ./bin/stream ]; then
-            ./bin/stream || true
-          fi
+          ./bin/stream | tee stream.log
+          grep -q "Solution Validates" stream.log
